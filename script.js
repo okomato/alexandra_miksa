@@ -1,13 +1,15 @@
 /* ============================================================
-   ОТПРАВКА ЗАЯВКИ В GOOGLE-ТАБЛИЦУ
-   ------------------------------------------------------------
-   1. Создайте Google-таблицу.
-   2. В первой строке заголовки: Дата | Email
-   3. Расширения → Apps Script → вставьте код doPost.
-   4. Развернуть → Веб-приложение → доступ «Все» → скопируйте URL.
-   5. Вставьте URL в GOOGLE_SCRIPT_URL ниже.
+   ОТПРАВКА ЗАЯВКИ В GOOGLE-ТАБЛИЦУ + ПИСЬМО С ГАЙДОМ
    ============================================================ */
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvBwGgr1HDRGntzhJidkHKj4XIdO9GRN2WBkbigaaQHqk-jQpVnBHODxIQsCwoKCQD/exec"; // ← ВСТАВЬТЕ СЮДА URL ИЗ APPS SCRIPT
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvBwGgr1HDRGntzhJidkHKj4XIdO9GRN2WBkbigaaQHqk-jQpVnBHODxIQsCwoKCQD/exec"; // ← ваш URL из Apps Script
+
+// EmailJS
+const EMAILJS_SERVICE_ID  = "service_brb80ov";
+const EMAILJS_TEMPLATE_ID = "template_aw7i6u5";
+const EMAILJS_PUBLIC_KEY  = "amBH49ekbaYcgKoYt";
+
+// Ссылка на PDF-гайд (Google Drive, доступ «по ссылке»)
+const PDF_LINK = "https://drive.google.com/file/d/18dhcMMzOWEK3DyhbG_906aEuNfv-VO/view?usp=sharing";
 
 const freeForm = document.getElementById('freeForm');
 const formOk = document.getElementById('formOk');
@@ -30,6 +32,7 @@ freeForm.addEventListener('submit', async e => {
   btn.textContent = 'Отправляем...';
 
   try {
+    // 1. Заявка в Google-таблицу
     if (GOOGLE_SCRIPT_URL) {
       await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
@@ -41,10 +44,13 @@ freeForm.addEventListener('submit', async e => {
           source: 'Лендинг — Проверь своего'
         })
       });
-    } else {
-      console.log('ДЕМО: заявка не отправлена, т.к. GOOGLE_SCRIPT_URL пуст', {email});
-      await new Promise(r => setTimeout(r, 600));
     }
+
+    // 2. Письмо с гайдом через EmailJS
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      to_email: email,
+      pdf_link: PDF_LINK
+    });
 
     freeForm.style.display = 'none';
     formOk.style.display = 'block';
