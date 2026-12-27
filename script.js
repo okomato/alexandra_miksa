@@ -51,7 +51,11 @@ freeForm.addEventListener('submit', async e => {
       to_email: email,
       pdf_link: PDF_LINK
     });
-
+	// 3. Цель в Метрике
+	if (typeof ym === 'function') {
+		ym(115985600, 'reachGoal', 'form_submit');
+	}
+	
     freeForm.style.display = 'none';
     formOk.style.display = 'block';
   } catch (err) {
