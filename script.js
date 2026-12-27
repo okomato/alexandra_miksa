@@ -7,7 +7,7 @@
    4. Развернуть → Веб-приложение → доступ «Все» → скопируйте URL.
    5. Вставьте URL в GOOGLE_SCRIPT_URL ниже.
    ============================================================ */
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbywxBMxGQN4NGtZclPk_FXkO8jcYbC_gqglpbcic3FW2KWYnWExKpEhHJ5_J26tICcK/exec"; // ← ВСТАВЬТЕ СЮДА URL ИЗ APPS SCRIPT
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvBwGgr1HDRGntzhJidkHKj4XIdO9GRN2WBkbigaaQHqk-jQpVnBHODxIQsCwoKCQD/exec"; // ← ВСТАВЬТЕ СЮДА URL ИЗ APPS SCRIPT
 
 const freeForm = document.getElementById('freeForm');
 const formOk = document.getElementById('formOk');
