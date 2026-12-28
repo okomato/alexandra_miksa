@@ -404,17 +404,28 @@ footer{
   from{opacity:0; transform: translateY(16px) scale(.97)}
   to{opacity:1; transform: none}
 }
-.modal-close{
-  position: absolute;
-  top: 16px; right: 16px;
-  width: 34px; height: 34px;
+.
+..modal-close{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border-radius: 50%;
   border: none;
   background: rgba(217,92,133,.1);
   color: var(--accent-dark);
-  font-size: 1rem;
+  font-size: 16px;
+  line-height: 1;
   cursor: pointer;
   transition: .2s;
+}
+.modal-close:hover{background: rgba(217,92,133,.22)}
+
+.modal-close-bottom{
+  margin: 24px auto 0;
+}
 }
 .modal-close:hover{background: rgba(217,92,133,.22)}
 
