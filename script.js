@@ -9,7 +9,7 @@ const EMAILJS_TEMPLATE_ID = "template_aw7i6u5";
 const EMAILJS_PUBLIC_KEY  = "amBH49ekbaYcgKoYt";
 
 // Ссылка на PDF-гайд (Google Drive, доступ «по ссылке»)
-const PDF_LINK = "https://drive.google.com/file/d/18dhcMMzOWEK3DyhbG_906aEuNfv-VO/view?usp=sharing";
+const PDF_LINK = "https://drive.google.com/file/d/18dhcMMzOWEK3DyhibG_906aJEuNfx-YO/view?usp=sharing";
 
 const freeForm = document.getElementById('freeForm');
 const formOk = document.getElementById('formOk');
