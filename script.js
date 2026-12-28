@@ -89,4 +89,31 @@ if (soonBtn) {
       setTimeout(() => emailInput.focus(), 500);
     }
   });
+}/* ============================================================
+   МОДАЛКА «КОМУ ПОДОЙДЁТ»
+   ============================================================ */
+const whomBtn = document.getElementById('whomBtn');
+const whomModal = document.getElementById('whomModal');
+const whomClose = document.getElementById('whomClose');
+
+if (whomBtn && whomModal) {
+  whomBtn.addEventListener('click', () => {
+    whomModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+
+  const closeWhom = () => {
+    whomModal.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+
+  if (whomClose) whomClose.addEventListener('click', closeWhom);
+
+  whomModal.addEventListener('click', (e) => {
+    if (e.target === whomModal) closeWhom();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeWhom();
+  });
 }
