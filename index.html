@@ -10,18 +10,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115985600', 'ym');
+  <script type="text/javascript">
+     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+     m[i].l=1*new Date();
+     for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+     k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+     (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
 
-    ym(115985600, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/115985600" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
+     ym(115985600, "init", {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115985600" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
 </head>
 <body>
 
@@ -66,7 +65,7 @@
 </section>
 
 <!-- ================= БЕСПЛАТНЫЙ ГАЙД ================= -->
-<section id="free" class="section-free">
+<section id="free" style="padding:20px 0 90px">
   <div class="wrap">
     <div class="free">
       <span class="free-tag">Бесплатно · PDF</span>
@@ -127,40 +126,54 @@
   <div class="wrap">
     <div class="soon-box">
       <span class="soon-tag">🔒 Скоро в продаже</span>
-      <h3>Влюби любого по СМС</h3>
-      <p>Как знакомиться с щедрыми и обеспеченными парнями и вести себя так, чтобы они сами хотели тебя радовать.</p>
+      <h3>Зацепи и влюби нужного по переписке</h3>
+      <p>Как знакомиться с щедрыми и обеспеченными парнями и общаться так, чтобы они сами хотели тебя радовать.</p>
 
       <div class="soon-incl">
         <div class="soon-incl-title">Что входит в гайд</div>
         <ul>
           <li>
             <div>
-              <b>Где искать обеспеченных парней</b>
-              <small>ВК, Instagram, Telegram, сайты знакомств — и как понять по профилю, что он не пустой</small>
+              <b>Онлайн-места для поиска мужчин высшего круга</b>
             </div>
           </li>
           <li>
             <div>
-              <b>Как оформить страницу, чтобы тебе отвечали</b>
+              <b>Профиль, который притягивает нужных мужчин</b>
               <small>Статус, фото, возраст, подписки — что работает, а что отпугивает</small>
             </div>
           </li>
           <li>
             <div>
-              <b>Что написать в первом сообщении</b>
-              <small>Чтобы он заинтересовался — а не пролистнул</small>
+              <b>Как написать первой, чтобы он заинтересовался только тобой</b>
             </div>
           </li>
           <li>
             <div>
-              <b>Как отвечать на провокационные вопросы</b>
-              <small>И как сделать так, чтобы он сам хотел ухаживать</small>
+              <b>Что написать ему, чтобы заставить постоянно думать о тебе и чем заинтриговать</b>
+              <small>Сообщения, которые цепляют и не дают ему забыть о тебе</small>
             </div>
           </li>
           <li>
             <div>
-              <b>Ошибки, которые отпугивают парней</b>
-              <small>И красные флаги, которые не стоят твоего времени</small>
+              <b>Турбоядерные техники, которые действуют на всякого мужчину любого возраста и социального статуса</b>
+              <small>Универсальные приёмы, которые работают на всех</small>
+            </div>
+          </li>
+          <li>
+            <div>
+              <b>Как эмоционально влюбить, раскачать даже самого неприступного парня</b>
+              <small>Приёмы, которые заставляют его чувствовать и возвращаться к тебе</small>
+            </div>
+          </li>
+          <li>
+            <div>
+              <b>Как отвечать манипулятору так, чтобы он тебя зауважал</b>
+            </div>
+          </li>
+          <li>
+            <div>
+              <b>Ошибки в общении, которые отталкивают достойных мужчин</b>
             </div>
           </li>
           <li>
@@ -172,7 +185,7 @@
         </ul>
       </div>
 
-      <a href="#free" class="soon-btn">Хочу узнать первым — оставить почту</a>
+      <a href="#free" class="soon-btn" id="soonBtn">Хочу узнать первым — оставить почту</a>
     </div>
   </div>
 </section>

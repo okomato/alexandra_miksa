@@ -1,7 +1,7 @@
 /* ============================================================
    ОТПРАВКА ЗАЯВКИ В GOOGLE-ТАБЛИЦУ + ПИСЬМО С ГАЙДОМ
    ============================================================ */
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvBwGgr1HDRGntzhJidkHKj4XIdO9GRN2WBkbigaaQHqk-jQpVnBHODxIQsCwoKCQD/exec"; // ← ваш URL из Apps Script
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfyc.../exec"; // ← ВСТАВЬТЕ СЮДА ВАШ URL ИЗ APPS SCRIPT
 
 // EmailJS
 const EMAILJS_SERVICE_ID  = "service_brb80ov";
@@ -9,7 +9,7 @@ const EMAILJS_TEMPLATE_ID = "template_aw7i6u5";
 const EMAILJS_PUBLIC_KEY  = "amBH49ekbaYcgKoYt";
 
 // Ссылка на PDF-гайд (Google Drive, доступ «по ссылке»)
-const PDF_LINK = "https://drive.google.com/file/d/18dhcMMzOWEK3DyhibG_906aJEuNfx-YO/view?usp=sharing";
+const PDF_LINK = "https://drive.google.com/file/d/18dhcMMzOWEK3DyhbG_906aEuNfv-VO/view?usp=sharing";
 
 const freeForm = document.getElementById('freeForm');
 const formOk = document.getElementById('formOk');
@@ -51,11 +51,12 @@ freeForm.addEventListener('submit', async e => {
       to_email: email,
       pdf_link: PDF_LINK
     });
-	// 3. Цель в Метрике
-	if (typeof ym === 'function') {
-		ym(115985600, 'reachGoal', 'form_submit');
-	}
-	
+
+    // 3. Цель в Метрике
+    if (typeof ym === 'function') {
+      ym(115985600, 'reachGoal', 'form_submit');
+    }
+
     freeForm.style.display = 'none';
     formOk.style.display = 'block';
   } catch (err) {
@@ -69,3 +70,23 @@ freeForm.addEventListener('submit', async e => {
 freeForm.querySelectorAll('input').forEach(inp => {
   inp.addEventListener('input', () => inp.style.borderColor = '');
 });
+
+/* ============================================================
+   КНОПКА «ХОЧУ УЗНАТЬ ПЕРВЫМ» — ведёт к форме и фокусирует email
+   ============================================================ */
+const soonBtn = document.getElementById('soonBtn');
+if (soonBtn) {
+  soonBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const form = document.getElementById('freeForm');
+    const emailInput = form ? form.querySelector('input[type="email"]') : null;
+
+    // Прокрутка к форме
+    document.getElementById('free').scrollIntoView({behavior:'smooth', block:'center'});
+
+    // Если форма видна (ещё не отправлена) — фокусируем поле email
+    if (form && form.style.display !== 'none' && emailInput) {
+      setTimeout(() => emailInput.focus(), 500);
+    }
+  });
+}
