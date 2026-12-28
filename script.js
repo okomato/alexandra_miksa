@@ -72,24 +72,6 @@ freeForm.querySelectorAll('input').forEach(inp => {
 });
 
 /* ============================================================
-   КНОПКА «ХОЧУ УЗНАТЬ ПЕРВЫМ» — ведёт к форме и фокусирует email
-   ============================================================ */
-const soonBtn = document.getElementById('soonBtn');
-if (soonBtn) {
-  soonBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    const form = document.getElementById('freeForm');
-    const emailInput = form ? form.querySelector('input[type="email"]') : null;
-
-    // Прокрутка к форме
-    document.getElementById('free').scrollIntoView({behavior:'smooth', block:'center'});
-
-    // Если форма видна (ещё не отправлена) — фокусируем поле email
-    if (form && form.style.display !== 'none' && emailInput) {
-      setTimeout(() => emailInput.focus(), 500);
-    }
-  });
-}/* ============================================================
    МОДАЛКА «КОМУ ПОДОЙДЁТ»
    ============================================================ */
 const whomBtn = document.getElementById('whomBtn');
