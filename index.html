@@ -108,7 +108,12 @@
       <form id="freeForm" novalidate>
         <input type="email" name="email" placeholder="Email для гайда" required>
         <button type="submit">Получить гайд бесплатно</button>
-        <div class="form-note">Нажимая кнопку, вы соглашаетесь на обработку данных.</div>
+<div class="form-note">
+  Нажимая кнопку, вы соглашаетесь с
+  <a href="privacy.html" target="_blank">политикой конфиденциальности</a>
+  и даёте
+  <a href="consent.html" target="_blank">согласие на обработку данных</a>.
+</div>
       </form>
       <div class="form-ok" id="formOk">
         ✓ Готово! Гайд отправлен на вашу почту. Проверьте входящие и папку «Спам».
@@ -229,7 +234,18 @@
 
 <!-- ================= FOOTER ================= -->
 <footer>
-  © 2025 Александра — гайд по красным флагам
+  <div class="wrap" style="text-align:center">
+    <div style="margin-bottom:10px">
+      © 2026 Александра — гайд по красным флагам
+    </div>
+    <div style="font-size:.82rem">
+      <a href="privacy.html" target="_blank">Политика конфиденциальности</a>
+      ·
+      <a href="disclaimer.html" target="_blank">Дисклеймер</a>
+      ·
+      <a href="consent.html" target="_blank">Согласие на обработку данных</a>
+    </div>
+  </div>
 </footer>
 
 <!-- EmailJS SDK -->
